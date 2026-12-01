@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f36b21" />
+  <meta name="description" content="Spill the Ompreng! — kanal pengaduan dan pemantauan publik Program Makan Bergizi Gratis." />
+  <title>Spill the Ompreng! | Pantau MBG Bersama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="js/config.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="announcement-bar">
+    <span class="announcement-dot"></span>
+    <span>Ruang partisipasi publik untuk pengawasan Program Makan Bergizi Gratis</span>
+    <span class="announcement-tag">INDEPENDEN</span>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#beranda" aria-label="Spill the Ompreng, kembali ke beranda">
+        <img src="assets/logo-spill-the-ompreng.jpg" alt="Logo Spill the Ompreng!" class="brand-logo" />
+        <span class="brand-copy"><strong>SPILL THE<br />OMPRENG!</strong><small>PANTAU MBG BERSAMA</small></span>
+      </a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="mainNav">
+        <a class="nav-link active" href="#beranda">Beranda</a>
+        <a class="nav-link" href="#statistik">Statistik</a>
+        <a class="nav-link" href="#timeline">Timeline Aduan</a>
+        <a class="nav-link" href="#tentang">Tentang</a>
+        <a class="nav-cta" href="#buat-aduan">Buat Aduan <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section" id="beranda">
+      <div class="hero-decoration decor-one"></div>
+      <div class="hero-decoration decor-two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-icon">✳</span> SUARA PUBLIK, DATA UNTUK PERUBAHAN</div>
+          <h1>Punya temuan<br />soal MBG? <span>Spill</span><br />di sini!</h1>
+          <p class="hero-description">Sampaikan laporan, pantau isu, dan ikut mengawasi pelaksanaan Makan Bergizi Gratis. Karena setiap ompreng punya cerita yang layak didengar.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#buat-aduan">Laporkan Sekarang <span>↗</span></a>
+            <a class="button button-ghost" href="#statistik">Lihat Data <span>↓</span></a>
+          </div>
+          <div class="hero-footnote"><span class="tiny-shield">◆</span> Identitas pelapor tidak ditampilkan pada publikasi laporan.</div>
+        </div>
+        <div class="hero-art-wrap">
+          <div class="hero-sticker sticker-top">YOUR VOICE<br />MATTERS!</div>
+          <div class="hero-logo-card">
+            <img src="assets/logo-spill-the-ompreng.jpg" alt="Ilustrasi logo Spill the Ompreng dengan ompreng dan kaca pembesar" class="hero-logo" />
+          </div>
+          <div class="hero-sticker sticker-bottom">PANTAU<br />BERSAMA ✦</div>
+          <span class="hero-spark spark-a">✳</span><span class="hero-spark spark-b">✦</span>
+        </div>
+      </div>
+      <div class="hero-bottom-line"><span></span><b>TRANSPARANSI</b><i>✦</i><b>PARTISIPASI</b><i>✦</i><b>AKUNTABILITAS</b><span></span></div>
+    </section>
+
+    <section class="section stats-overview" id="statistik">
+      <div class="container">
+        <div class="section-heading heading-row">
+          <div>
+            <div class="section-kicker">PANTAU ANGKANYA</div>
+            <h2>Suara publik dalam <span>angka.</span></h2>
+            <p>Rekap pengaduan yang masuk melalui Spill the Ompreng!</p>
+          </div>
+          <div class="live-indicator" id="connectionStatus"><span class="live-dot"></span><span id="connectionText">MODE DEMO · DATA SIMULASI</span></div>
+        </div>
+
+        <div class="stat-card-grid">
+          <article class="stat-card stat-main">
+            <div class="stat-card-top"><span class="stat-icon">▤</span><span class="stat-label">TOTAL PENGADUAN MASUK</span></div>
+            <div class="stat-value" id="totalReports">120</div>
+            <div class="stat-card-note"><span class="note-arrow">↗</span> Akumulasi laporan yang diterima platform</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card-top"><span class="stat-icon icon-red">!</span><span class="stat-label">MENU KURANG LAYAK</span></div>
+            <div class="stat-value" id="count-menu">32</div>
+            <div class="stat-card-note">Laporan terkait kondisi menu</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card-top"><span class="stat-icon icon-yellow">⌁</span><span class="stat-label">KEBERSIHAN & SANITASI</span></div>
+            <div class="stat-value" id="count-sanitasi">24</div>
+            <div class="stat-card-note">Laporan terkait kebersihan SPPG</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card-top"><span class="stat-icon icon-red">＋</span><span class="stat-label">DUGAAN KERACUNAN</span></div>
+            <div class="stat-value" id="count-keracunan">18</div>
+            <div class="stat-card-note">Laporan dugaan kasus keracunan</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card-top"><span class="stat-icon icon-blue">⇢</span><span class="stat-label">DISTRIBUSI BURUK</span></div>
+            <div class="stat-value" id="count-distribusi">21</div>
+            <div class="stat-card-note">Laporan terkait distribusi</div>
+          </article>
+        </div>
+
+        <div class="stats-secondary-grid">
+          <article class="mini-stat"><div class="mini-stat-icon">🥗</div><div><span>PEMENUHAN GIZI</span><strong id="count-gizi">15</strong><small>Ketidaksesuaian pemenuhan gizi</small></div></article>
+          <article class="mini-stat"><div class="mini-stat-icon">💬</div><div><span>ADUAN LAINNYA</span><strong id="count-lainnya">10</strong><small>Isu lain terkait pelaksanaan MBG</small></div></article>
+          <div class="stats-disclaimer">Angka menggambarkan laporan yang masuk ke platform, bukan jumlah pelanggaran atau kasus yang telah terbukti. <a href="#tentang">Pelajari cara membaca data ↗</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section data-section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">BACA POLANYA</div>
+          <h2>Masalahnya ada di <span>mana?</span></h2>
+          <p>Lihat kategori, persebaran wilayah, dan perubahan jumlah laporan dari waktu ke waktu.</p>
+        </div>
+        <div class="chart-grid">
+          <article class="panel chart-panel chart-large">
+            <div class="panel-heading"><div><h3>Pengaduan berdasarkan kategori</h3><p>Jumlah laporan pada setiap kategori</p></div><span class="panel-badge">KATEGORI</span></div>
+            <div class="chart-canvas-wrap"><canvas id="categoryChart" aria-label="Grafik pengaduan berdasarkan kategori"></canvas></div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><h3>Tren pengaduan</h3><p>Perkembangan laporan per bulan</p></div><span class="panel-badge">BULANAN</span></div>
+            <div class="chart-canvas-wrap"><canvas id="monthlyChart" aria-label="Grafik tren laporan bulanan"></canvas></div>
+          </article>
+          <article class="panel chart-panel chart-region">
+            <div class="panel-heading"><div><h3>Persebaran wilayah</h3><p>Wilayah berdasarkan jumlah laporan</p></div><span class="panel-badge">WILAYAH</span></div>
+            <div id="regionList" class="region-list">
+              <div class="region-row"><span>Banyumas</span><div class="region-track"><i style="width:84%"></i></div><b>31</b></div>
+              <div class="region-row"><span>Cilacap</span><div class="region-track"><i style="width:62%"></i></div><b>23</b></div>
+              <div class="region-row"><span>Purbalingga</span><div class="region-track"><i style="width:48%"></i></div><b>18</b></div>
+              <div class="region-row"><span>Banjarnegara</span><div class="region-track"><i style="width:34%"></i></div><b>13</b></div>
+              <div class="region-row"><span>Wilayah lainnya</span><div class="region-track"><i style="width:25%"></i></div><b>9</b></div>
+            </div>
+            <p class="region-note">Persebaran mengikuti lokasi yang dicantumkan pelapor.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="report-cta-band">
+      <div class="container report-cta-inner">
+        <div><span class="cta-eyebrow">ADA YANG PERLU DISAMPAIKAN?</span><h2>Jangan cuma jadi obrolan.<br /><em>Jadikan laporan.</em></h2><p>Informasi dari masyarakat dapat membantu membangun gambaran masalah yang lebih terbuka.</p></div>
+        <a href="#buat-aduan" class="button button-light">Buat Pengaduan <span>↗</span></a>
+        <span class="cta-star">✳</span>
+      </div>
+    </section>
+
+    <section class="section form-section" id="buat-aduan">
+      <div class="container form-layout">
+        <div class="form-intro">
+          <div class="section-kicker">KIRIM SUARAMU</div>
+          <h2>Setiap laporan<br />punya <span>arti.</span></h2>
+          <p>Isi formulir dengan informasi yang jelas agar laporan dapat dipahami dan ditindaklanjuti melalui proses pengelolaan platform.</p>
+          <div class="form-steps">
+            <div class="form-step"><span>01</span><div><strong>Ceritakan kejadian</strong><small>Jelaskan apa yang kamu temukan.</small></div></div>
+            <div class="form-step"><span>02</span><div><strong>AI bantu kategorikan</strong><small>Sistem memberi saran kategori dari kronologi.</small></div></div>
+            <div class="form-step"><span>03</span><div><strong>Tim mengelola laporan</strong><small>Laporan ditinjau sebelum dipublikasikan.</small></div></div>
+          </div>
+          <div class="privacy-card"><span class="privacy-icon">◈</span><div><strong>Privasi pelapor dijaga</strong><p>Nama pelapor dan berkas pendukung disimpan secara privat serta tidak ditampilkan pada timeline publik.</p></div></div>
+        </div>
+
+        <form id="reportForm" class="report-form" novalidate>
+          <div class="form-card-header"><div><span class="form-card-kicker">FORMULIR PENGADUAN</span><h3>Ceritakan laporanmu</h3></div><span class="required-note">* Wajib diisi</span></div>
+          <div class="form-grid">
+            <div class="field full-width">
+              <label for="category">Kategori pengaduan <span>*</span></label>
+              <select id="category" name="category" required>
+                <option value="auto">✦ Bantu kategorikan otomatis dengan AI</option>
+                <option value="menu_tidak_layak">Menu MBG kurang layak</option>
+                <option value="sanitasi_sppg">Kebersihan dan sanitasi SPPG buruk</option>
+                <option value="dugaan_keracunan">Dugaan kasus keracunan</option>
+                <option value="distribusi">Distribusi buruk</option>
+                <option value="pemenuhan_gizi">Ketidaksesuaian pemenuhan gizi</option>
+                <option value="lainnya">Aduan lainnya</option>
+              </select>
+              <small class="field-help" id="aiHint">AI mengusulkan kategori berdasarkan kronologi. Hasil kategorisasi tetap perlu ditinjau manusia.</small>
+            </div>
+            <div class="field full-width"><label for="sppgName">Nama SPPG / lokasi SPPG <span>*</span></label><input id="sppgName" name="sppgName" type="text" maxlength="180" placeholder="Contoh: SPPG Kecamatan ..." required /></div>
+            <div class="field"><label for="district">Kecamatan <span>*</span></label><input id="district" name="district" type="text" maxlength="100" placeholder="Nama kecamatan" required /></div>
+            <div class="field"><label for="city">Kabupaten / Kota <span>*</span></label><input id="city" name="city" type="text" maxlength="100" placeholder="Nama kabupaten/kota" required /></div>
+            <div class="field"><label for="province">Provinsi <span>*</span></label><input id="province" name="province" type="text" maxlength="100" placeholder="Nama provinsi" value="Jawa Tengah" required /></div>
+            <div class="field"><label for="incidentDate">Tanggal kejadian <span>*</span></label><input id="incidentDate" name="incidentDate" type="date" required /></div>
+            <div class="field full-width"><label for="story">Kronologi permasalahan <span>*</span></label><textarea id="story" name="story" rows="6" minlength="20" maxlength="5000" placeholder="Ceritakan apa yang terjadi, kapan, di mana, dan informasi lain yang relevan. Hindari mencantumkan data pribadi anak atau orang lain." required></textarea><div class="textarea-meta"><small>Minimal 20 karakter. Jangan cantumkan NIK, alamat rumah, atau informasi pribadi sensitif.</small><span id="charCount">0/5000</span></div></div>
+            <div class="field full-width"><label for="evidence">Foto / video pendukung <small class="optional-label">Opsional</small></label><label for="evidence" class="upload-box"><span class="upload-symbol">＋</span><span><strong>Pilih foto atau video</strong><small>JPG, PNG, WEBP, MP4, MOV · Maksimal 10 MB per file</small></span><span class="upload-browse">Pilih file</span></label><input id="evidence" name="evidence" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime" multiple hidden /><div id="fileList" class="file-list"></div></div>
+            <div class="field full-width"><label for="reporterName">Nama pelapor <span>*</span></label><input id="reporterName" name="reporterName" type="text" maxlength="100" placeholder="Nama kamu (tidak ditampilkan ke publik)" required /><small class="field-help">Nama ini hanya digunakan pengelola untuk administrasi laporan dan tidak tampil di timeline publik. Jika memilih kategorisasi otomatis, teks kronologi akan diproses oleh layanan AI; jangan sertakan data pribadi anak atau pihak lain.</small></div>
+          </div>
+          <label class="consent-check"><input id="consent" type="checkbox" required /><span>Saya menyatakan informasi sesuai dengan yang saya ketahui, memahami bahwa laporan perlu diverifikasi, dan tidak mencantumkan data pribadi sensitif pihak lain. Jika memilih kategorisasi otomatis, kronologi diproses oleh layanan AI untuk menyarankan kategori.</span></label>
+          <div class="form-notice"><strong>Catatan penting:</strong> Spill the Ompreng! merupakan platform independen. Pengiriman laporan tidak otomatis berarti laporan telah diterima atau ditindaklanjuti oleh BGN. Jangan gunakan platform ini sebagai pengganti bantuan darurat atau pemeriksaan medis.</div>
+          <button class="button button-submit" type="submit" id="submitBtn">Kirim Pengaduan <span>↗</span></button>
+          <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section timeline-section" id="timeline">
+      <div class="container">
+        <div class="section-heading heading-row timeline-heading">
+          <div><div class="section-kicker">SUARA YANG TERKUMPUL</div><h2>Timeline <span>aduan.</span></h2><p>Laporan yang telah disetujui untuk ditampilkan secara publik.</p></div>
+          <div class="timeline-filter"><label class="sr-only" for="timelineFilter">Filter kategori timeline</label><select id="timelineFilter"><option value="all">Semua kategori</option><option value="menu_tidak_layak">Menu kurang layak</option><option value="sanitasi_sppg">Kebersihan & sanitasi</option><option value="dugaan_keracunan">Dugaan keracunan</option><option value="distribusi">Distribusi</option><option value="pemenuhan_gizi">Pemenuhan gizi</option><option value="lainnya">Lainnya</option></select></div>
+        </div>
+        <div class="timeline-layout">
+          <div class="timeline-feed" id="timelineFeed">
+            <article class="feed-card"><div class="feed-top"><span class="feed-category cat-menu">MENU KURANG LAYAK</span><span class="feed-time">Contoh tampilan</span></div><p class="feed-copy">Contoh ilustrasi laporan mengenai kondisi makanan yang diterima. Detail laporan dan identitas pelapor tidak ditampilkan di sini.</p><div class="feed-meta"><span>⌖ Banyumas, Jawa Tengah</span><span>◷ Data simulasi</span></div></article>
+            <article class="feed-card"><div class="feed-top"><span class="feed-category cat-sanitasi">KEBERSIHAN & SANITASI</span><span class="feed-time">Contoh tampilan</span></div><p class="feed-copy">Contoh ilustrasi laporan mengenai kebersihan area pengolahan makanan di suatu SPPG.</p><div class="feed-meta"><span>⌖ Cilacap, Jawa Tengah</span><span>◷ Data simulasi</span></div></article>
+            <article class="feed-card"><div class="feed-top"><span class="feed-category cat-distribusi">DISTRIBUSI</span><span class="feed-time">Contoh tampilan</span></div><p class="feed-copy">Contoh ilustrasi laporan mengenai keterlambatan atau ketidaksesuaian distribusi makanan.</p><div class="feed-meta"><span>⌖ Purbalingga, Jawa Tengah</span><span>◷ Data simulasi</span></div></article>
+          </div>
+          <aside class="timeline-aside">
+            <div class="aside-icon">✳</div><h3>Data terbuka,<br />identitas terlindungi.</h3><p>Timeline hanya memuat ringkasan laporan yang telah ditinjau dan disetujui untuk publikasi. Nama pelapor dan bukti sensitif tetap privat.</p><a href="#tentang">Cara kerja moderasi <span>↗</span></a>
+            <div class="aside-divider"></div><div class="aside-stat"><strong id="publicFeedCount">3</strong><span>Contoh laporan pada timeline</span></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="tentang">
+      <div class="container about-grid">
+        <div><div class="section-kicker">TENTANG PLATFORM</div><h2>Bukan sekadar tempat <span>spill.</span></h2></div>
+        <div class="about-content"><p><strong>Spill the Ompreng!</strong> dirancang sebagai platform independen untuk menghimpun pengaduan masyarakat mengenai pelaksanaan Program Makan Bergizi Gratis (MBG), menyajikan rekapitulasi data, dan mendukung pengawasan publik.</p><p>Data pada dashboard berasal dari laporan yang dikirimkan pengguna. Data tersebut dapat menjadi bahan kajian dan evaluasi, tetapi tidak otomatis mewakili seluruh kondisi MBG di Indonesia maupun membuktikan suatu pelanggaran.</p>
+          <div class="about-pill-row"><span>PARTISIPASI PUBLIK</span><span>DATA AGREGAT</span><span>PENGAWASAN INDEPENDEN</span></div>
+        </div>
+      </div>
+      <div class="container principles-grid">
+        <article class="principle-card"><span>01</span><h3>Terbuka</h3><p>Statistik agregat membantu publik membaca pola pengaduan.</p></article>
+        <article class="principle-card"><span>02</span><h3>Bertanggung jawab</h3><p>Laporan perlu ditinjau dan tidak langsung dianggap sebagai fakta terverifikasi.</p></article>
+        <article class="principle-card"><span>03</span><h3>Menjaga privasi</h3><p>Data pribadi dan bukti sensitif tidak dipublikasikan secara terbuka.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main"><a class="brand footer-brand" href="#beranda"><img src="assets/logo-spill-the-ompreng.jpg" alt="Logo Spill the Ompreng!" class="brand-logo" /><span class="brand-copy"><strong>SPILL THE<br />OMPRENG!</strong><small>PANTAU MBG BERSAMA</small></span></a><p>Suara publik. Data bersama. Pengawasan lebih terbuka.</p><a class="back-top" href="#beranda">Kembali ke atas ↑</a></div>
+    <div class="container footer-bottom"><span>© <span id="currentYear"></span> Spill the Ompreng! · Inisiatif platform independen</span><span>Website ini bukan kanal resmi BGN.</span></div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
