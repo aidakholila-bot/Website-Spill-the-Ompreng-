@@ -1,17 +1,40 @@
 (() => {
   'use strict';
   const CATS = {
-    menu_tidak_layak: { label: 'Menu kurang layak', short: 'Menu', id: 'count-menu', css: 'cat-menu', color: '#f28a43' },
-    sanitasi_sppg: { label: 'Kebersihan & sanitasi SPPG', short: 'Kebersihan & sanitasi', id: 'count-sanitasi', css: 'cat-sanitasi', color: '#78a66b' },
-    dugaan_keracunan: { label: 'Dugaan kasus keracunan', short: 'Dugaan keracunan', id: 'count-keracunan', css: 'cat-keracunan', color: '#d94c5f' },
-    distribusi: { label: 'Distribusi buruk', short: 'Distribusi', id: 'count-distribusi', css: 'cat-distribusi', color: '#6e91ce' },
-    pemenuhan_gizi: { label: 'Ketidaksesuaian pemenuhan gizi', short: 'Pemenuhan gizi', id: 'count-gizi', css: 'cat-gizi', color: '#a17ac7' },
-    lainnya: { label: 'Aduan lainnya', short: 'Lainnya', id: 'count-lainnya', css: 'cat-lainnya', color: '#9c938a' }
-  };
+  dugaan_keracunan: { label: 'Dugaan kasus keracunan', short: 'Dugaan keracunan', id: 'count-keracunan', css: 'cat-keracunan', color: '#d94c5f' },
+  pemenuhan_gizi: { label: 'Ketidaksesuaian pemenuhan gizi', short: 'Pemenuhan gizi', id: 'count-gizi', css: 'cat-gizi', color: '#a17ac7' },
+  menu_tidak_layak: { label: 'Menu kurang layak', short: 'Menu', id: 'count-menu', css: 'cat-menu', color: '#f28a43' },
+  sanitasi_sppg: { label: 'Kebersihan & sanitasi SPPG', short: 'Kebersihan & sanitasi', id: 'count-sanitasi', css: 'cat-sanitasi', color: '#78a66b' },
+  distribusi: { label: 'Distribusi buruk', short: 'Distribusi', id: 'count-distribusi', css: 'cat-distribusi', color: '#6e91ce' },
+  lainnya: { label: 'Aduan lainnya', short: 'Lainnya', id: 'count-lainnya', css: 'cat-lainnya', color: '#9c938a' }
+};
   const DEMO = {
     total: 120,
-    cats: { menu_tidak_layak: 32, sanitasi_sppg: 24, dugaan_keracunan: 18, distribusi: 21, pemenuhan_gizi: 15, lainnya: 10 },
-    months: [ ['2026-06',9], ['2026-07',14], ['2026-08',19], ['2026-09',22], ['2026-10',25], ['2026-11',31] ].map(([month_key,total_reports])=>({month_key,total_reports})),
+cats: {
+  dugaan_keracunan: 34,
+  pemenuhan_gizi: 27,
+  menu_tidak_layak: 21,
+  sanitasi_sppg: 17,
+  distribusi: 13,
+  lainnya: 8
+}, 
+months: [
+  ['2025-12',8],
+  ['2026-01',11],
+  ['2026-02',15],
+  ['2026-03',13],
+  ['2026-04',18],
+  ['2026-05',31],
+  ['2026-06',16],
+  ['2026-07',21],
+  ['2026-08',19],
+  ['2026-09',24],
+  ['2026-10',27],
+  ['2026-11',22]
+].map(([month_key,total_reports])=>({month_key,total_reports})),
+  month_key,
+  total_reports
+})),
     regions: [ ['Banyumas','Jawa Tengah',31], ['Cilacap','Jawa Tengah',23], ['Purbalingga','Jawa Tengah',18], ['Banjarnegara','Jawa Tengah',13], ['Wilayah lainnya','Indonesia',35] ].map(([kabupaten_kota,provinsi,total_reports])=>({kabupaten_kota,provinsi,total_reports})),
     feed: [
       { id:'demo-1', category:'menu_tidak_layak', area_label:'Banyumas, Jawa Tengah', excerpt:'Contoh ilustrasi laporan mengenai kondisi makanan yang diterima. Detail laporan dan identitas pelapor tidak ditampilkan di sini.', created_at:'2026-11-26T09:15:00+07:00', demo:true },
@@ -56,8 +79,8 @@
     if (!window.Chart) return;
     const keys = Object.keys(CATS), common = { responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false}, tooltip:{backgroundColor:'#211d1a',padding:11} } };
     if (categoryChart) categoryChart.destroy();
-    categoryChart = new Chart($('#categoryChart'), { type:'bar', data:{ labels:keys.map(k=>CATS[k].short), datasets:[{ data:keys.map(k=>Number(catMap[k]||0)), backgroundColor:keys.map(k=>CATS[k].color), borderRadius:7, borderSkipped:false, maxBarThickness:38 }] }, options:{...common,indexAxis:'y',scales:{x:{beginAtZero:true,grid:{color:'#f2eee9'},ticks:{color:'#958a81',font:{size:9}}},y:{grid:{display:false},ticks:{color:'#5e554e',font:{size:10}}}}} });
-    const data = [...(months||[])].sort((a,b)=>String(a.month_key).localeCompare(String(b.month_key))).slice(-8);
+    categoryChart = new Chart($('#categoryChart'), { type:'bar', data:{ labels:keys.map(k=>CATS[k].short), datasets:[{ data:keys.map(k=>Number(catMap[k]||0)), backgroundColor:keys.map(k=>CATS[k].color), borderRadius:7, borderSkipped:false, maxBarThickness:38 }] }, options:{...common,indexAxis:'y',scales:{x:{beginAtZero:true,grid:{color:'#f2eee9'},ticks:{color:'#958a81',font:{size:9}}},y:{reverse:true,grid:{display:false},ticks:{color:'#5e554e',font:{size:10}}}
+    const data = [...(months||[])].sort((a,b)=>String(a.month_key).localeCompare(String(b.month_key))).slice(-12);
     const labels = data.map(x=>{const [y,m]=String(x.month_key).split('-');return new Intl.DateTimeFormat('id-ID',{month:'short'}).format(new Date(Number(y),Number(m)-1,1));});
     if (monthlyChart) monthlyChart.destroy();
     monthlyChart = new Chart($('#monthlyChart'), { type:'line', data:{labels,datasets:[{data:data.map(x=>Number(x.total_reports)),borderColor:'#f36b21',backgroundColor:'rgba(243,107,33,.12)',fill:true,tension:.35,pointRadius:3,pointBackgroundColor:'#f36b21',borderWidth:2}]}, options:{...common,scales:{x:{grid:{display:false},ticks:{color:'#958a81',font:{size:9}}},y:{beginAtZero:true,grid:{color:'#f2eee9'},ticks:{color:'#958a81',precision:0,font:{size:9}}}}} });
