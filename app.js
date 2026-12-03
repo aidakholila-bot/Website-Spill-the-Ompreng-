@@ -18,20 +18,20 @@ cats: {
   distribusi: 13,
   lainnya: 8
 }, 
+
 months: [
-  ['2025-12',8],
-  ['2026-01',11],
-  ['2026-02',15],
-  ['2026-03',13],
-  ['2026-04',18],
-  ['2026-05',31],
-  ['2026-06',16],
-  ['2026-07',21],
-  ['2026-08',19],
-  ['2026-09',24],
-  ['2026-10',27],
-  ['2026-11',22]
-].map(([month_key,total_reports])=>({month_key,total_reports})),
+  ['2026-01', 6],
+  ['2026-02', 8],
+  ['2026-03', 9],
+  ['2026-04', 11],
+  ['2026-05', 28],
+  ['2026-06', 13],
+  ['2026-07', 12],
+  ['2026-08', 11],
+  ['2026-09', 9],
+  ['2026-10', 7],
+  ['2026-11', 6]
+].map(([month_key, total_reports]) => ({
   month_key,
   total_reports
 })),
@@ -98,16 +98,110 @@ months: [
       const number = document.createElement('b'); number.textContent = fmt(x.total_reports); row.append(name,track,number); wrap.append(row);
     });
   }
-  function charts(catMap, months) {
-    if (!window.Chart) return;
-    const keys = Object.keys(CATS), common = { responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false}, tooltip:{backgroundColor:'#211d1a',padding:11} } };
-    if (categoryChart) categoryChart.destroy();
-    categoryChart = new Chart($('#categoryChart'), { type:'bar', data:{ labels:keys.map(k=>CATS[k].short), datasets:[{ data:keys.map(k=>Number(catMap[k]||0)), backgroundColor:keys.map(k=>CATS[k].color), borderRadius:7, borderSkipped:false, maxBarThickness:38 }] }, options:{...common,indexAxis:'y',scales:{x:{beginAtZero:true,grid:{color:'#f2eee9'},ticks:{color:'#958a81',font:{size:9}}},y:{reverse:true,grid:{display:false},ticks:{color:'#5e554e',font:{size:10}}}
-    const data = [...(months||[])].sort((a,b)=>String(a.month_key).localeCompare(String(b.month_key))).slice(-12);
-    const labels = data.map(x=>{const [y,m]=String(x.month_key).split('-');return new Intl.DateTimeFormat('id-ID',{month:'short'}).format(new Date(Number(y),Number(m)-1,1));});
-    if (monthlyChart) monthlyChart.destroy();
-    monthlyChart = new Chart($('#monthlyChart'), { type:'line', data:{labels,datasets:[{data:data.map(x=>Number(x.total_reports)),borderColor:'#f36b21',backgroundColor:'rgba(243,107,33,.12)',fill:true,tension:.35,pointRadius:3,pointBackgroundColor:'#f36b21',borderWidth:2}]}, options:{...common,scales:{x:{grid:{display:false},ticks:{color:'#958a81',font:{size:9}}},y:{beginAtZero:true,grid:{color:'#f2eee9'},ticks:{color:'#958a81',precision:0,font:{size:9}}}}} });
-  }
+function charts(catMap, months) {
+  if (!window.Chart) return;
+  const keys = Object.keys(CATS);
+  const common = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#211d1a',
+        padding: 11
+      }
+    }
+  };
+  // GRAFIK PENGADUAN BERDASARKAN KATEGORI
+  if (categoryChart) categoryChart.destroy();
+  categoryChart = new Chart($('#categoryChart'), {
+    type: 'bar',
+    data: {
+      labels: keys.map(key => CATS[key].short),
+      datasets: [{
+        data: keys.map(key => Number(catMap[key] || 0)),
+        backgroundColor: keys.map(key => CATS[key].color),
+        borderRadius: 7,
+        borderSkipped: false,
+        maxBarThickness: 38
+      }]
+    },
+    options: {
+      ...common,
+      indexAxis: 'y',
+      scales: {
+        x: {
+          beginAtZero: true,
+          grid: { color: '#f2eee9' },
+          ticks: {
+            color: '#958a81',
+            font: { size: 9 }
+          }
+        },
+        y: {
+          reverse: true,
+          grid: { display: false },
+          ticks: {
+            color: '#5e554e',
+            font: { size: 10 }
+          }
+        }
+      }
+    }
+  });
+  // GRAFIK TREN PENGADUAN BULANAN
+  const data = [...(months || [])]
+    .sort((a, b) =>
+      String(a.month_key).localeCompare(String(b.month_key))
+    )
+    .slice(-12);
+  const labels = data.map(item => {
+    const [year, month] = String(item.month_key).split('-');
+    return new Intl.DateTimeFormat('id-ID', {
+      month: 'short'
+    }).format(
+      new Date(Number(year), Number(month) - 1, 1)
+    );
+  });
+  if (monthlyChart) monthlyChart.destroy();
+  monthlyChart = new Chart($('#monthlyChart'), {
+    type: 'line',
+    data: {
+      labels,
+      datasets: [{
+        data: data.map(item => Number(item.total_reports)),
+        borderColor: '#f36b21',
+        backgroundColor: 'rgba(243,107,33,.12)',
+        fill: true,
+        tension: 0.35,
+        pointRadius: 3,
+        pointBackgroundColor: '#f36b21',
+        borderWidth: 2
+      }]
+    },
+    options: {
+      ...common,
+      scales: {
+        x: {
+          grid: { display: false },
+          ticks: {
+            color: '#958a81',
+            font: { size: 9 }
+          }
+        },
+        y: {
+          beginAtZero: true,
+          grid: { color: '#f2eee9' },
+          ticks: {
+            color: '#958a81',
+            precision: 0,
+            font: { size: 9 }
+          }
+        }
+      }
+    }
+  });
+}
   function ago(value) {
     const d = new Date(value); if (Number.isNaN(d.getTime())) return 'Waktu tidak tersedia';
     const s = Math.max(0,Math.floor((Date.now()-d.getTime())/1000));
