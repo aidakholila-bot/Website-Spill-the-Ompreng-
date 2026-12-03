@@ -37,10 +37,31 @@ months: [
 })),
     regions: [ ['Banyumas','Jawa Tengah',31], ['Cilacap','Jawa Tengah',23], ['Purbalingga','Jawa Tengah',18], ['Banjarnegara','Jawa Tengah',13], ['Wilayah lainnya','Indonesia',35] ].map(([kabupaten_kota,provinsi,total_reports])=>({kabupaten_kota,provinsi,total_reports})),
     feed: [
-      { id:'demo-1', category:'menu_tidak_layak', area_label:'Banyumas, Jawa Tengah', excerpt:'Contoh ilustrasi laporan mengenai kondisi makanan yang diterima. Detail laporan dan identitas pelapor tidak ditampilkan di sini.', created_at:'2026-11-26T09:15:00+07:00', demo:true },
-      { id:'demo-2', category:'sanitasi_sppg', area_label:'Cilacap, Jawa Tengah', excerpt:'Contoh ilustrasi laporan mengenai kebersihan area pengolahan makanan di suatu SPPG.', created_at:'2026-11-24T10:30:00+07:00', demo:true },
-      { id:'demo-3', category:'distribusi', area_label:'Purbalingga, Jawa Tengah', excerpt:'Contoh ilustrasi laporan mengenai keterlambatan atau ketidaksesuaian distribusi makanan.', created_at:'2026-11-21T08:00:00+07:00', demo:true }
-    ]
+  {
+    id:'demo-1',
+    category:'dugaan_keracunan',
+    area_label:'Banyumas, Jawa Tengah',
+    excerpt:'Sejumlah siswa mengeluhkan mual, pusing, dan muntah setelah mengonsumsi makanan program MBG yang dibagikan di sekolah. Pelapor meminta agar kualitas makanan dan penyebab keluhan tersebut segera diperiksa.',
+    created_at:'2026-11-28T09:15:00+07:00',
+    demo:true
+  },
+  {
+    id:'demo-2',
+    category:'pemenuhan_gizi',
+    area_label:'Cilacap, Jawa Tengah',
+    excerpt:'Pelapor menyampaikan bahwa menu yang diterima dinilai belum memenuhi kebutuhan gizi yang seharusnya, terutama karena porsi lauk dan sumber protein yang dianggap terlalu sedikit dibandingkan dengan komponen makanan lainnya.',
+    created_at:'2026-11-26T10:30:00+07:00',
+    demo:true
+  },
+  {
+    id:'demo-3',
+    category:'distribusi',
+    area_label:'Purbalingga, Jawa Tengah',
+    excerpt:'Makanan MBG dilaporkan datang terlambat sehingga sebagian siswa menerima makanan setelah waktu makan yang telah ditentukan. Pelapor meminta adanya evaluasi terhadap proses distribusi dari SPPG ke sekolah.',
+    created_at:'2026-11-24T08:00:00+07:00',
+    demo:true
+  }
+]
   };
   const $ = s => document.querySelector(s);
   const fmt = n => new Intl.NumberFormat('id-ID').format(Number(n || 0));
